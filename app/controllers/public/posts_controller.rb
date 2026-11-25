@@ -33,16 +33,23 @@ class Public::PostsController < Public::ApplicationController
     end
   end    
 
+  def index
+
+    region_id = params[:region_id]
+    @posts = Post.joins(:prefecture)
+              .where(prefectures: {region_id: region_id})
+              .order(created_at: :desc)
+              .page(params[:page])
+              .per(3)
+
+  end  
+
   def show
     
     @post = Post.find(params[:id])
 
   end
 
-
-  
-  
-  
   private
 
   def post_params
