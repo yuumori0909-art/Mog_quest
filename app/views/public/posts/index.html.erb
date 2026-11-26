@@ -72,7 +72,7 @@
                         <% if post.user.profile_image.attached? %>
                           <%= image_tag post.user.profile_image, class: "rounded-circle post-index-user-profile-image" %>
                         <% else %>
-                          <%= image_tag "default_profile.jpg", class: "rounded-circle post-index-user-profile-image" %>  
+                          <%= image_tag "default_profile.png", class: "rounded-circle post-index-user-profile-image" %>  
                         <% end %>
                         <div class="pop-font fs-5 post-index-username" title="<%= post.user.username %>">
                           <%= post.user.username %>

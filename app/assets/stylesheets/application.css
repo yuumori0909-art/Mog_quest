@@ -235,24 +235,50 @@ body {
   min-height: 1em;
 }
 
-
-
-
-
+/*投稿詳細　ロゴ*/
+.post-show-frame-logo {
+  max-width: 100%;
+  width: 300px;
+  height: auto;
+}
 /*投稿詳細画面　ユーザー画像*/
 .post-show-user-profile-image{
-  width: 50px;
-  height: 50px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
   background-color: #faf6ef;
   border: 1px solid black;
 }
+/*投稿詳細　背景*/
+.post-show-frame {
+  position: relative;
+  isolation: relative;
+  width: 100%;  
+  min-height: calc(100vh - 96px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.post-show-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("post-show-frame.jpg");
+  z-index: -1;
+}
+.post-show-form {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+}
 /*投稿詳細カードデザイン*/
 .post-show-card{
-  background-color: #e8eef5;
-  border: 5px solid #102b49;
-  border-radius: 20px;
-  box-shadow: 0 5px 0 #B58A3A;
+  width: 100%;
+  background-color: #F7F0DD;
+  border: 5px double #8B6B3F;
+  border-radius: 8px;
+  box-shadow: 0 5px 0 #65503A;
 }
 /*投稿詳細カード中身*/
 .post-show-body{
@@ -290,7 +316,7 @@ body {
 /*投稿詳細 説明文*/
 .post-show-description{
   background-color: #f8f6f0;
-  border: 2px solid #B58A3A;
+  border: 5px double #B58A3A;
   border-radius: 12px;
   padding: 16px;
 }
