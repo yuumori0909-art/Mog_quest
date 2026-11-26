@@ -143,44 +143,47 @@ body {
 }
 
 /*投稿一覧　背景*/
-.post-frame {
+.post-index-frame {
   position: relative;
   width: 100%; 
-  height: 800px; 
+  height: 570px; 
 }
-.post-frame::before {
+.post-index-frame::before {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100%;
-  transform: translateX(-50%);
+  inset: 0;
   background-image: url("post-index-frame.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   z-index: 0;
 }
-.post-form {
-  position: absolute;
-  top: 5%;
+.post-index-form {
+  position: relative;
   width: 100%;
+  box-sizing: border-box;
+  padding: 16px 3%;
   z-index: 1;
+}
+/*投稿一覧タイトル　アイコン調整*/
+.region-title-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
 }
 /*投稿一覧画面 ユーザー画像*/
 .post-index-user-profile-image{
-  width: 30px;
-  height: 30px;
+  width: 50px;
+  height: 50px;
   object-fit: contain;
   background-color: #faf6ef;
-  border: 1px solid black;
+  border: 2px solid black;
 }
-/*投稿詳細カードデザイン*/
+/*投稿一覧カードデザイン*/
 .post-index-card{
-  background-color: #e8eef5;
-  border: 5px solid #102b49;
-  border-radius: 20px;
-  box-shadow: 0 5px 0 #B58A3A;
+  background-color: #F7F0DD;
+  border: 5px double #8B6B3F;
+  border-radius: 8px;
+  box-shadow: 0 5px 0 #65503A;
 }
 /*投稿一覧 写真・矢印　中央*/
 .post-index-photo-button{
@@ -208,6 +211,28 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+/*投稿一覧 店名制限*/
+.post-index-name{
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  min-height: 3em;
+}
+/*投稿一覧 ユーザー名制限*/
+.post-index-username{
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  min-height: 1em;
 }
 
 
@@ -330,37 +355,18 @@ body {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*【共通投稿】ラベル*/
 .post-label{
   display: inline-block;
   padding: 2px 6px;
   margin-bottom: 10px;
-  color: white;
-  background-color: black;
-  border: 2px solid gold;
-  border-radius: 10px;
+  color: #F7F0DD;
+  background-color: #59634A;
+  border: 1px solid black;
+  border-radius: 5px;
   font-family: "Yusei Magic", sans-serif;
   font-weight: 500;
 }
-
-
-
 
 
 /*タグ　デザイン*/
