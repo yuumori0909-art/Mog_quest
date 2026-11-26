@@ -71,48 +71,51 @@ document.addEventListener("change", (event) => {
 })();
 
 
-/*投稿詳細　画像表示*/
+/*【共通】投稿画像表示*/
 document.addEventListener("turbo:load", () => {
-  //写真取得後、配列にする
-  const photos = Array.from( document.querySelectorAll(".post-show-photo"));
+  //スライドショー取得
+  const slideshows = document.querySelectorAll(".post-photo-slideshow");
 
-  if (photos.length === 0) return;
+  slideshows.forEach((slideshow) => {
+    const photos = slideshow.querySelectorAll(".post-photo");
 
-  //枚数表示
-  const previousButton = document.getElementById("post-show-photo-previous");
-  const nextButton = document.getElementById("post-show-photo-next");
-  const counter = document.getElementById("post-show-photo-counter");
+    const previousButton = slideshow.querySelector(".post-photo-previous");
+    const nextButton = slideshow.querySelector(".post-photo-next");
+    const counter = slideshow.querySelector(".post-photo-counter");
 
-  let currentIndex = 0;
+    if(photos.length === 0 || !previousButton || !nextButton || !counter) return;
 
-  //写真表示（ボタン・枚数表示の更新）
-  const showPhoto = (index) => {
-    photos.forEach((photo, photoIndex) => {
-      photo.hidden = photoIndex !== index;
-    });
+    let currentIndex = 0;
 
-    currentIndex = index;
-    previousButton.hidden = index === 0;
-    nextButton.hidden = index === photos.length - 1;
-    counter.textContent = `${index + 1} / ${photos.length}`;
-  };
+    //写真表示（ボタン・枚数表示の更新）
+    const showPhoto = (index) => {
+      photos.forEach((photo, photoIndex) => {
+        photo.hidden = photoIndex !== index;
+      });
 
-  showPhoto(0);
+      currentIndex = index;
 
-  //ボタン切り替え
-  previousButton.addEventListener("click",() => {
-    if (currentIndex > 0) {
-      showPhoto(currentIndex - 1);
-    }
-  });  
+      previousButton.hidden = index === 0;
+      nextButton.hidden = index === photos.length - 1;
+      counter.textContent = `${index + 1} / ${photos.length}`;
+    };
 
-  nextButton.addEventListener("click",() => {
-    if (currentIndex < photos.length - 1) {
-      showPhoto(currentIndex + 1);
-    }
-  });  
+    showPhoto(0);
 
-});
+    //ボタン切り替え
+    previousButton.addEventListener("click",() => {
+      if (currentIndex > 0) {
+        showPhoto(currentIndex - 1);
+      }
+    });  
+
+    nextButton.addEventListener("click",() => {
+      if (currentIndex < photos.length - 1) {
+        showPhoto(currentIndex + 1);
+      }
+    });  
+  });
+});  
 
 
 /*タグ　追加*/

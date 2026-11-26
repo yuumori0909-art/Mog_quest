@@ -142,6 +142,77 @@ body {
   height: auto;
 }
 
+/*投稿一覧　背景*/
+.post-frame {
+  position: relative;
+  width: 100%; 
+  height: 800px; 
+}
+.post-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  background-image: url("post-index-frame.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+.post-form {
+  position: absolute;
+  top: 5%;
+  width: 100%;
+  z-index: 1;
+}
+/*投稿一覧画面 ユーザー画像*/
+.post-index-user-profile-image{
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  background-color: #faf6ef;
+  border: 1px solid black;
+}
+/*投稿詳細カードデザイン*/
+.post-index-card{
+  background-color: #e8eef5;
+  border: 5px solid #102b49;
+  border-radius: 20px;
+  box-shadow: 0 5px 0 #B58A3A;
+}
+/*投稿一覧 写真・矢印　中央*/
+.post-index-photo-button{
+  justify-content: center;
+  gap: 1rem;
+}
+/*投稿一覧 写真カウント数　中央*/
+.post-photo-counter{
+  justify-content: center;
+}
+/*投稿一覧　写真額縁*/
+.post-index-photo-frame{
+  width: 200px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 3px solid black;
+  border-radius: 15px;
+  background-color: #f8f6f0;
+}
+/*投稿一覧 写真枠調整*/
+.post-index-photo{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+
+
 
 /*投稿詳細画面　ユーザー画像*/
 .post-show-user-profile-image{
@@ -170,7 +241,7 @@ body {
   gap: 1rem;
 }
 /*投稿詳細 写真カウント数　中央*/
-.post-show-photo-counter{
+.post-photo-counter{
   justify-content: center;
 }
 /*投稿詳細　写真額縁*/

@@ -36,6 +36,7 @@ class Public::PostsController < Public::ApplicationController
   def index
 
     region_id = params[:region_id]
+    @region = Region.find(region_id)
     @posts = Post.joins(:prefecture)
               .where(prefectures: {region_id: region_id})
               .order(created_at: :desc)

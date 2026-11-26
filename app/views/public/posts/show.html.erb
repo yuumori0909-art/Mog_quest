@@ -10,21 +10,23 @@
         <div class="post-show-form">
 
           <div class="card post-show-card mb-5">
-           
-            <div class="post-show-photo-button d-flex align-items-center mt-4">
-              <%=button_tag "‹", type: "button", id: "post-show-photo-previous", hidden: true %>
+            <div class="post-photo-slideshow"> 
+              <div class="post-show-photo-button d-flex align-items-center mt-4">
 
-                <div class="post-show-photo-frame">
-                  <% if @post.photos.attached? %>
-                    <% @post.photos.each_with_index do |photo,index| %>
-                        <%= image_tag photo, class: "card-img-top post-show-photo", hidden: index.positive? %>
-                    <% end %>  
-                  <% end %>
-                </div>  
+                <%=button_tag "‹", type: "button", class: "post-photo-previous", hidden: true %>
 
-              <%= button_tag "›", type: "button", id: "post-show-photo-next", hidden: true %>
-            </div>  
-            <div id="post-show-photo-counter" class="pop-font fw-bold d-flex justify-content-center mt-2 fs-5"></div>
+                  <div class="post-show-photo-frame">
+                    <% if @post.photos.attached? %>
+                      <% @post.photos.each_with_index do |photo,index| %>
+                          <%= image_tag photo, class: "card-img-top post-photo post-show-photo", hidden: index.positive? %>
+                      <% end %>  
+                    <% end %>
+                  </div>  
+
+                <%= button_tag "›", type: "button", class: "post-photo-next", hidden: true %>
+              </div>  
+              <div class="post-photo-counter pop-font fw-bold d-flex justify-content-center mt-2 fs-5"></div>
+            </div>
 
             <div class="card-body">
               
