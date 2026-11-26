@@ -4,13 +4,13 @@
 
       <div class="d-flex align-items-center justify-content-center gap-3 mt-4">
         <% (1..2).each do |number| %>
-          <%= image_tag "regions/#{@region.id}_#{number}.png", alt: "", class: "region-title-icon" %>
+          <%= image_tag "regions/#{@region.id}-#{number}.png", alt: "", class: "region-title-icon" %>
         <% end %>  
 
         <div class="pop-font fw-bold"><%= @region.name %>エリア</div>
 
         <% (3..4).each do |number| %>
-          <%= image_tag "regions/#{@region.id}_#{number}.png", alt: "", class: "region-title-icon" %>
+          <%= image_tag "regions/#{@region.id}-#{number}.png", alt: "", class: "region-title-icon" %>
         <% end %>  
       </div> 
 

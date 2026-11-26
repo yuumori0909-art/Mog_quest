@@ -12,14 +12,14 @@
         </div>
         
         <div class="col-12 col-lg-3 adventure-map-area-list">
-          <div class="pop-font fw-fold fs-2 mb-4 ms-4">冒険エリア一覧</div>
+          <div class="pop-font fw-bold fs-2 mb-4 ms-4">冒険エリア一覧</div>
 
           <% @regions.each do |region| %>
-            <div class="adventure-map-region region-<%= region.id %>">
+            <%= link_to posts_path(region_id: region.id), class: "adventure-map-region region-#{region.id} text-decoration-none text-dark" do %>
               <%= image_tag "regions/#{region.id}.png", alt: "", class: "adventure-map-icon" %>
 
               <%= region.name %>
-            </div>
+            <% end %>
           <% end %>
         </div>
       </div>
