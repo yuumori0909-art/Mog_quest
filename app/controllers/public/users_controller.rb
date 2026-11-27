@@ -1,6 +1,10 @@
 class Public::UsersController < Public::ApplicationController
-  def index
 
+  def index
+    @users = User.where.not(id:Current.user.id)
+                 .order(:username)
+                 .page(params[:page])
+                 .per(10)
   end
 
   def show
