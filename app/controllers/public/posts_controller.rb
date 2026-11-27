@@ -61,7 +61,14 @@ class Public::PostsController < Public::ApplicationController
       @prefectures = Prefecture.all
       render :edit, status: :unprocessable_entity
     end
-  end      
+  end    
+  
+  def destroy
+    @post = Current.user.posts.find(params[:id])
+    @post.destroy
+
+    redirect_to my_page_path, notice: "冒険レポートを削除しました。"
+  end  
 
 
 
