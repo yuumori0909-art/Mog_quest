@@ -18,6 +18,7 @@ Rails.application.routes.draw do
       end
     end
 
+    resources :users, only: [:index, :show], as: :public_users
 
     resources :posts
 

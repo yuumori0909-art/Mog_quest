@@ -136,14 +136,16 @@
               </div> 
               
               <div class="row mb-2">
-                <div class="col-sm-10 d-flex align-items-center gap-2 post-show-author mx-auto">
+
+                <%= link_to public_user_path(@post.user), class: "col-sm-10 d-flex align-items-center gap-2 post-show-author mx-auto text-decoration-none text-dark" do %>
                   <% if @post.user.profile_image.attached? %>
                     <%= image_tag @post.user.profile_image, class: "rounded-circle post-show-user-profile-image" %>
                   <% else %>
                     <%= image_tag "default_profile.png", class: "rounded-circle post-show-user-profile-image" %>  
                   <% end %>
                   <div class="pop-font fs-4"><%= @post.user.username %></div>
-                </div>
+                <% end %>
+
               </div>    
             </div>
           </div>  

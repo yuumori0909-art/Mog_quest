@@ -118,7 +118,7 @@ body {
 }
 
 
-/*マイページ　ユーザー画像*/
+/*マイページ　プロフィール画像*/
 .mypage-profile-image{
   width: 180px;
   height: 180px;
@@ -142,6 +142,15 @@ body {
   top: 25%;
   left: 20%;
   width: 100%;
+}
+
+/*User　プロフィール画像*/
+.user-profile-image{
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  background-color: #faf6ef;
+  border: 5px double black;
 }
 
 
