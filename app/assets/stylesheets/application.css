@@ -149,7 +149,6 @@ body {
 .post-frame {
   position: relative;
   width: 100%; 
-  height: 1400px; 
 }
 .post-frame::before {
   content: "";
@@ -165,10 +164,11 @@ body {
   z-index: 0;
 }
 .post-form {
-  position: absolute;
-  top: 5%;
+  position: relative;
   width: 100%;
   z-index: 1;
+  padding-top: 3rem;
+  padding-bottom: 4rem;
 }
 /*画像投稿切り替えボタン*/
 .post-photo-button {
@@ -379,6 +379,24 @@ body {
   padding-top: 12px;
 }
 
+
+/*投稿編集　既存写真調整*/
+.post-edit-photos{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.post-edit-photo{
+  width: 100px;
+  height: 100px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background-color: #f8f6f0;
+  border: 2px solid black;
+  border-radius: 8px;
+}
 
 /*マップ*/
 .adventure-map{

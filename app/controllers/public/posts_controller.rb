@@ -34,7 +34,6 @@ class Public::PostsController < Public::ApplicationController
   end    
 
   def index
-
     region_id = params[:region_id]
     @region = Region.find(region_id)
     @posts = Post.joins(:prefecture)
@@ -42,14 +41,29 @@ class Public::PostsController < Public::ApplicationController
               .order(created_at: :desc)
               .page(params[:page])
               .per(3)
-
   end  
 
   def show
-    
     @post = Post.find(params[:id])
-
   end
+
+  def edit
+    @post = Current.user.posts.find(params[:id])
+    @prefectures = Prefecture.all
+  end  
+
+  def update
+    @post = Current.user.posts.find(params[:id])
+
+    if @post.update(post_params)
+      redirect_to post_path(@post), notice: "冒険レポートを更新しました！"
+    else
+      @prefectures = Prefecture.all
+      render :edit, status: :unprocessable_entity
+    end
+  end      
+
+
 
   private
 
