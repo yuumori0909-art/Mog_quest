@@ -1,13 +1,32 @@
 class Public::MyPagesController < Public::ApplicationController
 
-
   def show
-
     @user = Current.user
     @posts = @user.posts
                   .order(created_at: :desc)
                   .page(params[:page])
                   .per(3)
+  end   
+  
+  def edit
+    @user = Current.user
+  end  
 
-  end                
+  def update
+    @user = Current.user
+
+    if @user.update(my_page_params)
+      redirect_to my_page_path, notice: "冒険者情報を更新しました。"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+
+
+  private
+
+  def my_page_params
+    params.require(:user).permit(:username, :email_address, :profile_image)
+  end  
 end

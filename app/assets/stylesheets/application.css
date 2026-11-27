@@ -127,6 +127,22 @@ body {
   border: 5px double black;
 }
 
+/*マイページ更新用フレーム*/
+.mypage-edit-frame {
+  position: relative;
+  width: 100%; 
+  height: 650px; 
+  margin: 40px auto;
+  background-image: url("mypage-edit_frame.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.mypage-edit-form {
+  position: absolute;
+  top: 25%;
+  left: 20%;
+  width: 100%;
+}
 
 
 /*投稿フォーム*/
