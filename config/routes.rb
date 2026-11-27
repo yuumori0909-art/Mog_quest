@@ -12,6 +12,13 @@ Rails.application.routes.draw do
     post   "/users/sign_in",  to: "sessions#create",  as: :session
     delete "/users/sign_out", to: "sessions#destroy", as: :destroy_session
 
+    resource :my_page, path: "mypage", only: [:show, :edit, :update, :destroy], controller: "my_pages" do
+      collection do
+        get :unsubscribe
+      end
+    end
+
+
     resources :posts
 
     #冒険の地図用

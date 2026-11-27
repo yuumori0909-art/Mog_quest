@@ -1,0 +1,112 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+
+      <div class="my-page-profile py-4 text-center border-bottom border-dark">
+
+        <% if @user.profile_image.attached? %>
+          <%= image_tag @user.profile_image, class: "rounded-circle mypage-profile-image" %>
+        <% else %>
+          <%= image_tag "default_profile.png", class: "rounded-circle mypage-profile-image" %>  
+        <% end %>
+
+        <div class="d-flex justify-content-center align-items-center gap-5 flex-wrap my-3"> 
+          <div class="pop-font fs-5">
+            <%= @user.username %> 
+          </div>
+          
+          <%= link_to "冒険者データ編集", edit_my_page_path, class: "btn btn-outline-dark" %>
+        </div>
+        
+        <div class="d-flex justify-content-center flex-wrap gap-4 my-3">
+          <%= link_to "フォロー", root_path, class: "btn btn-outline-dark" %> 
+          <%= link_to "フォロワー", root_path, class: "btn btn-outline-dark" %> 
+          <%= link_to "お気に入り", root_path, class: "btn btn-outline-dark" %> 
+        </div>
+
+      </div>
+      
+      <h3 class="pop-font fw-bold text-center mt-3">冒険レポート</h3>
+      <div class="post-index-frame">
+        <div class="post-index-form">
+          
+          <div class="row g-4 mt-1">
+            <% @posts.each do |post| %>
+              <div class="col-12 col-md-6 col-xl-4">
+              
+                <div class="card post-index-card">
+                  <div class="post-photo-slideshow">
+                    <div class="post-index-photo-button d-flex align-items-center mt-4">
+                      <%=button_tag "‹", type: "button", class: "post-photo-previous", hidden: true %>
+
+                        <div class="post-index-photo-frame">
+                          <% if post.photos.attached? %>
+                            <% post.photos.each_with_index do |photo,index| %>
+                                <%= image_tag photo, class: "card-img-top post-photo post-index-photo", hidden: index.positive? %>
+                            <% end %>  
+                          <% end %>
+                        </div>  
+
+                      <%= button_tag "›", type: "button", class: "post-photo-next", hidden: true %>
+                    </div>  
+                    <div class="post-photo-counter pop-font fw-bold d-flex justify-content-center mt-2 fs-5"></div>
+                  </div>
+
+                  <div class="card-body">
+                    
+                    <div class="row mb-4 text-center">
+                      <div class="col-sm-6">
+                        <div class="post-label">都道府県</div>
+                        <div class="pop-font fs-5"><%= post.prefecture.name %></div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="post-label">店名</div>
+                        <div class="pop-font fs-5 post-index-name" title="<%= post.name %>">
+                          <%= post.name %>
+                        </div>
+                      </div>  
+                    </div> 
+
+                    <div class="row ms-4">
+                      <div class="col-sm-4 d-flex align-items-center">
+                        <label class="pop-font fw-bold col-form-label fs-5">総合評価</label>
+                      </div>  
+                      <div class="col-sm-8 d-flex align-items-center">  
+                        <div class="post-show-rating"
+                          data-score="<%= post.overall_rating%>"
+                          data-star-on="<%= asset_path('star-on.png') %>"
+                          data-star-off="<%= asset_path('star-off.png') %>">
+                        </div> 
+                      </div>
+                    </div>  
+                    
+                    <div class="row mb-2">
+                      <div class="col-sm-10 d-flex align-items-center gap-2 post-show-author mx-auto">
+                        <% if post.user.profile_image.attached? %>
+                          <%= image_tag post.user.profile_image, class: "rounded-circle post-index-user-profile-image" %>
+                        <% else %>
+                          <%= image_tag "default_profile.png", class: "rounded-circle post-index-user-profile-image" %>  
+                        <% end %>
+                        <div class="pop-font fs-5 post-index-username" title="<%= post.user.username %>">
+                          <%= post.user.username %>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex justify-content-center mt-3">
+                      <%= link_to "詳細投稿を見る", post_path(post), class: "btn btn-outline-primary" %> 
+                    </div>  
+                  </div>
+                </div>    
+              </div> 
+            <% end %>
+          </div> 
+
+          <div class="d-flex justify-content-center mt-4">
+            <%= paginate @posts %>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>      

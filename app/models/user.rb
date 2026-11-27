@@ -2,6 +2,7 @@ class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
   has_one_attached :profile_image
+  has_many :posts, dependent: :destroy
 
   #新規登録用バリデーション
   validates :email_address, presence: true
