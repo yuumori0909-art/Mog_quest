@@ -22,6 +22,18 @@ class Public::MyPagesController < Public::ApplicationController
     end
   end
 
+  def unsubscribe
+    @user = Current.user
+  end
+
+  def destroy
+    @user = Current.user
+    @user.destroy
+    reset_session
+
+    redirect_to root_path, notice: "退会しました。"
+  end  
+
 
 
   private
