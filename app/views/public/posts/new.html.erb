@@ -126,7 +126,7 @@
 
             <div class="row mb-4">
               <div class="col-sm-3 text-center">
-                <label class="pop-font fw-bold col-form-label">総合</label>
+                <label class="pop-font fw-bold col-form-label">総合評価</label>
               </div>
               <div class="col-sm-5">  
                 <div id="overall_rating"
@@ -134,8 +134,8 @@
                   data-star-off="<%= asset_path('star-off.png') %>">
                 </div>
               </div>
-              <div class="col-sm-2">
-                <%= f.submit "投稿", class: "btn btn-signin w-100" %>
+              <div class="col-sm-3">
+                <%= f.submit "冒険を記録", class: "btn btn-signin" %>
               </div>  
             </div>
           <% end %>

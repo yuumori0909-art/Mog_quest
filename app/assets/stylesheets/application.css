@@ -64,6 +64,15 @@ body {
   width: 140px;
 }
 
+
+/*TOPページ　アイコン*/
+.top-icon {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
 /*新規登録フレーム*/
 .signup-frame {
   position: relative;
