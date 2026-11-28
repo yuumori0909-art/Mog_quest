@@ -5,7 +5,7 @@ class User < ApplicationRecord
   has_many :posts, dependent: :destroy
 
   #新規登録用バリデーション
-  validates :email_address, presence: true
+  validates :email_address, presence: true, uniqueness: true
   validates :username, presence: true, uniqueness: true, length: { maximum: 20 }
   validates :password, length: { minimum: 6 }, allow_nil: true 
 

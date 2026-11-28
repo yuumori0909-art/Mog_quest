@@ -1,9 +1,8 @@
 import Raty from "raty-js";
 
 /*投稿フォーム　星評価*/
-//味　星レビュー
-document.addEventListener("turbo:load", () => {
-  const elem = document.querySelector("#taste_rating");
+const initializeRatings = (selector, scoreName) => {
+  const elem = document.querySelector(selector);
   if (!elem) return;
 
   elem.innerHTML = "";
@@ -11,55 +10,21 @@ document.addEventListener("turbo:load", () => {
   new Raty(elem, {
     starOn: elem.dataset.starOn,
     starOff: elem.dataset.starOff,
-    scoreName: "post[taste_rating]",
+    scoreName: scoreName,
+    score: elem.dataset.score ? Number(elem.dataset.score) : undefined,
     number: 5
   }).init();
-});
+};
 
-//価格　星レビュー
-document.addEventListener("turbo:load", () => {
-  const elem = document.querySelector("#price_rating");
-  if (!elem) return;
+const initializePostRatings = () => {
+  initializeRatings("#taste_rating", "post[taste_rating]");
+  initializeRatings("#price_rating", "post[price_rating]");
+  initializeRatings("#repeat_rating", "post[repeat_rating]");
+  initializeRatings("#overall_rating", "post[overall_rating]");
+}
 
-  elem.innerHTML = "";
-
-  new Raty(elem, {
-    starOn: elem.dataset.starOn,
-    starOff: elem.dataset.starOff,
-    scoreName: "post[price_rating]",
-    number: 5
-  }).init();
-});
-
-//リピート　星評価
-document.addEventListener("turbo:load", () => {
-  const elem = document.querySelector("#repeat_rating");
-  if (!elem) return;
-
-  elem.innerHTML = "";
-
-  new Raty(elem, {
-    starOn: elem.dataset.starOn,
-    starOff: elem.dataset.starOff,
-    scoreName: "post[repeat_rating]",
-    number: 5
-  }).init();
-});
-
-//総合　星評価
-document.addEventListener("turbo:load", () => {
-  const elem = document.querySelector("#overall_rating");
-  if (!elem) return;
-
-  elem.innerHTML = "";
-
-  new Raty(elem, {
-    starOn: elem.dataset.starOn,
-    starOff: elem.dataset.starOff,
-    scoreName: "post[overall_rating]",
-    number: 5
-  }).init();
-});
+document.addEventListener("turbo:load", initializePostRatings);
+document.addEventListener("turbo:render", initializePostRatings);
 
 
 /*投稿詳細画面　星評価（編集不可）*/

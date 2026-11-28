@@ -55,7 +55,27 @@ class Public::PostsController < Public::ApplicationController
   def update
     @post = Current.user.posts.find(params[:id])
 
+    tag_names = Array(params.dig(:post, :tag_names))
+    tag_names = tag_names.map(&:strip).reject(&:blank?).uniq
+    
+    if tag_names.any?{|name| name.length > 20}
+      @post.errors.add(:base,"タグを20文字以内に修正してください")
+      @prefectures = Prefecture.all
+      render :edit, status: :unprocessable_entity
+      return
+    end  
+
     if @post.update(post_params)
+      remove_tag_ids = remove_tag_params.map(&:to_i)
+      @post.post_tags
+           .where(tag_id: remove_tag_ids)
+           .destroy_all
+      
+      tag_names.each do |name|
+        tag = Tag.find_or_create_by!(name: name)
+        @post.post_tags.find_or_create_by!(tag: tag)
+      end  
+
       redirect_to post_path(@post), notice: "冒険レポートを更新しました！"
     else
       @prefectures = Prefecture.all
@@ -92,5 +112,9 @@ class Public::PostsController < Public::ApplicationController
         Prefecture.none
       end 
   end
+
+  def remove_tag_params
+    params.permit(remove_tag_ids: [])[:remove_tag_ids] || []
+  end  
 
 end

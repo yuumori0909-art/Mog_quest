@@ -44,6 +44,18 @@
                 <label class="pop-font fw-bold col-form-label">タグ</label>
               </div>
               <div class="col-sm-5">
+
+                <div class="mb-2">
+                  <strong>登録済みタグ（削除したいものにチェック）</strong>
+
+                  <% @post.tags.each do |tag| %>
+                    <label class="d-block">
+                      <%= check_box_tag "remove_tag_ids[]", tag.id %>
+                      <%= tag.name %>
+                    </label>
+                  <% end %>
+                </div>
+
                 <div id="add-tag"></div>
                 <%= text_field_tag :new_tag_name, nil, id: "new-tag-name", class: "form-control", placeholder: "タグ名を入力" %>
                 <%= button_tag "追加", type: "button", id: "button-tag", class: "btn btn-outline-secondary mt-3" %>

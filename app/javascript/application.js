@@ -23,6 +23,15 @@ document.addEventListener("change", (event) => {
 
   const get = (id) => document.getElementById(id);
 
+  const syncPhotosToInput = () => {
+    const input = get("post-image-input");
+    if(!input) return;
+
+    const transfer = new DataTransfer();
+    photos.forEach((photo) => transfer.items.add(photo));
+    input.files = transfer.files;
+  };
+
   //指定写真と枚数を表示
   const showPhoto = (number) => {
     if (photos.length === 0) return;
@@ -49,6 +58,8 @@ document.addEventListener("change", (event) => {
        urls.push(URL.createObjectURL(file));
     });
 
+    syncPhotosToInput();
+
     if(photos.length === 0) {
       get("post-photo-current").hidden = true;
       get("post-photo-previous").hidden = true;
@@ -58,6 +69,13 @@ document.addEventListener("change", (event) => {
     }
 
     showPhoto(photos.length - 1);
+  });
+
+  document.addEventListener("turbo:render", () => {
+    if (photos.length === 0 || !get("post-image-input")) return;
+
+    syncPhotosToInput();
+    showPhoto(index);
   });
 
   //ボタンで画像切り替え

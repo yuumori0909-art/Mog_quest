@@ -6,14 +6,14 @@ class Post < ApplicationRecord
   has_many :tags, through: :post_tags
 
   #空チェック
-  validates :name, presence: true
-  validates :access, presence: true
+  validates :name, presence: true, length: {maximum: 30}
+  validates :access, presence: true, length: {maximum: 50}
 
   #6項目いずれかを選択
   validates :genre, presence: true, inclusion: { in: ["和食", "洋食", "中華", "スイーツ", "ドリンク", "お土産"]}
 
   #説明文500文字以内
-  validates :description, presence: true, length: {maximum: 500}
+  validates :description, presence: true, length: {maximum: 200}
 
   #true/false　選択
   validates :shipping_available, inclusion: { in: [true, false]}
