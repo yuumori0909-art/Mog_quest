@@ -19,7 +19,6 @@ document.addEventListener("change", (event) => {
 (() => {
   let photos = [];
   let urls = [];
-  let index = 0;
 
   const get = (id) => document.getElementById(id);
 
@@ -32,23 +31,33 @@ document.addEventListener("change", (event) => {
     input.files = transfer.files;
   };
 
-  //指定写真と枚数を表示
-  const showPhoto = (number) => {
-    if (photos.length === 0) return;
+  const renderPhotoPreviews = () => {
+    const container = get("post-photo-list");
+    if (!container) return;
 
-    index = number;
-    const image = get("post-photo-current");
+    container.querySelectorAll(".post-new-photo-preview").forEach((item) => item.remove());
 
-    image.src = urls[index];
-    image.alt = photos[index].name;
-    image.hidden = false;
-    get("post-photo-counter").textContent = `${index + 1} / ${photos.length}` ;
+    photos.forEach((photo, photoIndex) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "post-edit-photo-item post-new-photo-preview";
 
-    get("post-photo-previous").hidden = index === 0;
-    get("post-photo-next").hidden = index === photos.length -1;
+      const image = document.createElement("img");
+      image.src = urls[photoIndex];
+      image.alt = photo.name;
+      image.className = "post-edit-photo";
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "post-new-photo-remove";
+      button.dataset.index = photoIndex;
+      button.textContent = "削除";
+
+      wrapper.append(image);
+      wrapper.append(button);
+      container.append(wrapper);
+    });
   };
-
-  //写真変更あったらプレビューの更新
+  //ファイル選択時プレビューの更新
   document.addEventListener("change", (event) => {
     if(event.target.id !== "post-image-input") return;
 
@@ -60,33 +69,31 @@ document.addEventListener("change", (event) => {
 
     syncPhotosToInput();
 
-    if(photos.length === 0) {
-      get("post-photo-current").hidden = true;
-      get("post-photo-previous").hidden = true;
-      get("post-photo-next").hidden = true;
-      get("post-photo-counter").textContent = "";
-      return;
-    }
-
-    showPhoto(photos.length - 1);
+    renderPhotoPreviews();
   });
 
   document.addEventListener("turbo:render", () => {
-    if (photos.length === 0 || !get("post-image-input")) return;
+    if (!get("post-image-input")) return;
 
     syncPhotosToInput();
-    showPhoto(index);
+    renderPhotoPreviews();
   });
 
-  //ボタンで画像切り替え
-  document.addEventListener("click",(event) => {
-    if (event.target.closest("#post-photo-previous") && index > 0) {
-      showPhoto(index - 1);
-    }
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".post-new-photo-remove");
+    if (!button) return;
 
-    if(event.target.closest("#post-photo-next") && index < photos.length - 1){showPhoto(index + 1); }
-  });  
+    const photoIndex = Number(button.dataset.index);
+
+    URL.revokeObjectURL(urls[photoIndex]);
+    photos.splice(photoIndex,1);
+    urls.splice(photoIndex,1);
+
+    syncPhotosToInput();
+    renderPhotoPreviews();
+  })
 })();
+
 
 
 /*【共通】投稿画像表示*/
@@ -104,7 +111,6 @@ document.addEventListener("turbo:load", () => {
     if(photos.length === 0 || !previousButton || !nextButton || !counter) return;
 
     let currentIndex = 0;
-
     //写真表示（ボタン・枚数表示の更新）
     const showPhoto = (index) => {
       photos.forEach((photo, photoIndex) => {
@@ -119,7 +125,6 @@ document.addEventListener("turbo:load", () => {
     };
 
     showPhoto(0);
-
     //ボタン切り替え
     previousButton.addEventListener("click",() => {
       if (currentIndex > 0) {

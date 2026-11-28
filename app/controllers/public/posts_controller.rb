@@ -65,7 +65,17 @@ class Public::PostsController < Public::ApplicationController
       return
     end  
 
-    if @post.update(post_params)
+    remove_photo_ids = remove_photo_params.map(&:to_i)
+
+    remove_signed_ids = @post.photos.attachments.where(id: remove_photo_ids).map { |attachment| attachment.blob.signed_id }
+
+    attributes = post_params.to_h
+    attributes["photos"] = Array(attributes["photos"]).reject do |photo|
+      remove_signed_ids.include?(photo)
+    end
+
+    if @post.update(attributes)
+
       remove_tag_ids = remove_tag_params.map(&:to_i)
       @post.post_tags
            .where(tag_id: remove_tag_ids)
@@ -115,6 +125,10 @@ class Public::PostsController < Public::ApplicationController
 
   def remove_tag_params
     params.permit(remove_tag_ids: [])[:remove_tag_ids] || []
+  end  
+
+  def remove_photo_params
+    params.permit(remove_photo_ids: [])[:remove_photo_ids] || []
   end  
 
 end
