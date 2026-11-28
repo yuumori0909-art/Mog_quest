@@ -447,7 +447,7 @@ body {
 
 /*マップ*/
 .adventure-map{
-  width: 100%;
+  width: 800px;
   height: 70vh;
   max-height: 800px;
   object-fit: contain;
@@ -458,7 +458,7 @@ body {
 /*マップ ロゴ*/
 .adventure-map-logo{
   max-width: 100%;
-  width: 400px;
+  width: 250px;
   height: auto;
 }
 /*マップ選択欄表示*/
@@ -466,15 +466,15 @@ body {
   display: flex;
   align-items: center;
   width: 70%;
-  gap: 30px;
-  padding: 12px 8px;
-  margin-bottom: 35px;
+  gap: 25px;
+  padding: 1px 8px;
+  margin-bottom: 15px;
   border: 4px solid #000;
   background-color: white;
-  border-radius: 25px;
+  border-radius: 18px;
   font-family: "M PLUS Rounded 1c", sans-serif;
   font-weight: 700;
-  font-size: 2.0rem;
+  font-size: 1.7rem;
 }
 /*マップ選択欄(地域別色分け)*/
 .region-1 {background-color: #B7C4E5;}
@@ -493,7 +493,7 @@ body {
 }
 /*マップ選択欄　位置*/
 .adventure-map-area-list{
-  transform: translateY(-120px);
+  transform: translateY(-100px);
 }
 
 
