@@ -126,7 +126,34 @@ body {
   height: auto;
 }
 
-
+/*マイページ　レイアウト*/
+.mypage-profile{
+  position: relative;
+  width: 80%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px 50px 30px;
+  background-color: #F7F0DD;
+  border: 3px solid #102B49;
+  border-radius: 15px;
+  box-shadow: inset 0 0 0 3px #D6B45A, 0 6px 0 #8B6B3F;
+}
+/*マイページ　タイトル*/
+.mypage-profile-title{
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 25px;
+  color: #F4CF4A;
+  background-color: #5D432F;
+  border: 5px double #D6B45A;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  font-weight: 700;
+  font-size: 1.7rem;
+}
 /*マイページ　プロフィール画像*/
 .mypage-profile-image{
   width: 180px;
