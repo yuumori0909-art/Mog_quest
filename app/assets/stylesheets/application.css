@@ -71,6 +71,15 @@ body {
   width: 100%;
   max-width: 100%;
   height: auto;
+  transform: translateY(-100px);
+}
+/*TOPページ　説明書*/
+.top-manualbook {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  transform: translateY(-70px);
 }
 
 /*新規登録フレーム*/
