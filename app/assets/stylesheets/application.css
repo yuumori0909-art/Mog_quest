@@ -217,7 +217,44 @@ body {
   background-color: #faf6ef;
   border: 5px double black;
 }
-
+/*User詳細　レイアウト*/
+.user-profile{
+  position: relative;
+  width: 80%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px 50px 30px;
+  background-color: #F7F0DD;
+  border: 4px solid #155E63;
+  border-radius: 15px;
+  box-shadow: inset 0 0 0 3px #D6B45A, 0 6px 0 #8B6B3F;
+}
+/*User詳細　タイトル*/
+.user-profile-title{
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 25px;
+  color: #FFF4CF;
+  background-color: #155E63;
+  border: 5px double #D6B45A;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  font-weight: 700;
+  font-size: 1.7rem;
+}
+/*User詳細　フォローするボタン*/
+.user-btn-follow{
+  padding: 14px 32px;
+  color: #102B49;
+  background-color: #2AA6C7;
+  border: 5px solid #102B49;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
 
 /*投稿フォーム*/
 .post-frame {
