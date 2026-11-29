@@ -30,11 +30,7 @@
 ​
 ## 使用素材
 ・フリー素材として以下を使用<br>
-Unsplash (https://unsplash.com/)<br>
-
-・ロゴ作成<br>
-designevo (https://designevo.com/)<br>
-
-「今後増える可能性ありです」
-
-
+イラストAC (https://ac-illust.com/)<br>
+「著作権を考慮し、架空のデータを扱う予定です。なお今後、実在す
+るデータを利用する際には、事前に著作権保持者と契約を結んだ上で
+利用します」
