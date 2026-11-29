@@ -1,4 +1,5 @@
 class Public::MyPagesController < Public::ApplicationController
+  before_action :ensure_guest_user, only: [:edit, :update]
 
   def show
     @user = Current.user
@@ -41,4 +42,11 @@ class Public::MyPagesController < Public::ApplicationController
   def my_page_params
     params.require(:user).permit(:username, :email_address, :profile_image)
   end  
+
+  def ensure_guest_user
+    if Current.user.guest_user?
+      redirect_to my_page_path, notice: "ゲストユーザーはプロフィール編集をできません。"
+    end
+  end
+
 end

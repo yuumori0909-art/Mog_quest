@@ -6,8 +6,33 @@ class User < ApplicationRecord
 
   #新規登録用バリデーション
   validates :email_address, presence: true, uniqueness: true
+  validate :reserve_guest_email, if: :will_save_change_to_email_address?
   validates :username, presence: true, uniqueness: true, length: { maximum: 20 }
   validates :password, length: { minimum: 6 }, allow_nil: true 
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  #ゲストログイン
+  GUEST_USER_EMAIL = "guest@example.com"
+
+  def self.guest
+    find_or_create_by!(email_address: GUEST_USER_EMAIL) do |user|
+      user.instance_variable_set(:@creating_guest, true)
+      user.password = SecureRandom.urlsafe_base64
+      user.username = "guestuser"
+    end
+  end
+
+  def guest_user?
+    email_address == GUEST_USER_EMAIL
+  end
+
+  private
+
+  def reserve_guest_email
+    if guest_user? && !@creating_guest
+      errors.add(:email_address,"はゲストユーザー専用のため使用できません。")
+    end
+  end    
+  
 end

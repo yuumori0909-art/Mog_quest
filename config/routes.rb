@@ -12,6 +12,8 @@ Rails.application.routes.draw do
     post   "/users/sign_in",  to: "sessions#create",  as: :session
     delete "/users/sign_out", to: "sessions#destroy", as: :destroy_session
 
+    post "guest_sign_in", to: "guest_sessions#create", as: :guest_sign_in
+
     resource :my_page, path: "mypage", only: [:show, :edit, :update, :destroy], controller: "my_pages" do
       collection do
         get :unsubscribe
