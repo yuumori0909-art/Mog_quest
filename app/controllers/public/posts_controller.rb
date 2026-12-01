@@ -48,7 +48,13 @@ class Public::PostsController < Public::ApplicationController
   end
 
   def edit
-    @post = Current.user.posts.find(params[:id])
+    @post = Post.find(params[:id])
+
+    unless @post.user_id == Current.user.id
+      redirect_to posts_path(region_id: @post.prefecture.region_id)
+      return
+    end
+
     @prefectures = Prefecture.all
   end  
 

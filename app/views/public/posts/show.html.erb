@@ -146,7 +146,22 @@
                   <div class="pop-font fs-4"><%= @post.user.username %></div>
                 <% end %>
 
+              </div>  
+
+              <div class="d-flex justify-content-center flex-wrap gap-4">
+
+                <% if params[:from] == "my_page" %>
+                  <%= link_to "マイページに戻る", my_page_path, class: "btn btn-outline-secondary" %>
+                <% else %>
+                  <%= link_to "地域投稿一覧に戻る", posts_path(region_id: @post.prefecture.region_id), class: "btn btn-outline-secondary" %>
+                <% end %>
+
+                <% if @post.user_id == Current.user.id %>
+                  <%= link_to "編集", edit_post_path(@post), class: "btn btn-outline-warning" %>
+                  <%= link_to "削除", post_path(@post), data: {turbo_method: :delete, turbo_confirm: "冒険レポートを削除しますか？"}, class: "btn btn-outline-danger" %>
+                <% end %>  
               </div>    
+
             </div>
           </div>  
         </div>

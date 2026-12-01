@@ -19,14 +19,14 @@
             <div class="row mb-4">
               <label class="pop-font fw-bold col-sm-3 col-form-label">ユーザー名(20文字以内)</label>
               <div class="col-4">
-                <%= f.text_field :username, class: "form-control",style: "border-color: black;", required: true %>
+                <%= f.text_field :username, class: "form-control",style: "border-color: black;" %>
               </div>
             </div>
 
             <div class="row mb-4">
               <label class="pop-font fw-bold col-sm-3 col-form-label">メールアドレス</label>
               <div class="col-4">
-                <%= f.email_field :email_address, class: "form-control",style: "border-color: black;", required: true %>
+                <%= f.email_field :email_address, class: "form-control",style: "border-color: black;" %>
               </div>
             </div>   
 
@@ -49,6 +49,9 @@
               </div>
             </div>
           <% end %>
+          <div class="d-flex justify-content-center mt-3">
+            <%= link_to "マイページに戻る", my_page_path, class: "btn btn-secondary" %>
+          </div>  
         </div>
       </div>  
       <h5 class="pop-font fw-bold text-center">退会希望の方は</h5>

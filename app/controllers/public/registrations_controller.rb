@@ -9,7 +9,7 @@ class Public::RegistrationsController < Public::ApplicationController
     @user = User.new(user_params)
     if @user.save
       start_new_session_for @user
-      redirect_to root_path
+      redirect_to my_page_path
     else
       render :new, status: :unprocessable_entity
     end

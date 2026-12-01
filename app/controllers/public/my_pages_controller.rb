@@ -32,7 +32,7 @@ class Public::MyPagesController < Public::ApplicationController
     @user.destroy
     reset_session
 
-    redirect_to root_path, notice: "退会しました。"
+    redirect_to user_signup_path, notice: "退会しました。"
   end  
 
 

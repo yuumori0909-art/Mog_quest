@@ -78,6 +78,21 @@ document.addEventListener("change", (event) => {
     syncPhotosToInput();
     renderPhotoPreviews();
   });
+  //投稿成功後画像を空にする
+  document.addEventListener("turbo:submit-end", (event) => {
+    const { success, formSubmission } = event.detail;
+    const form = formSubmission.formElement;
+    const input = form.querySelector("#post-image-input");
+
+    if (!success || !input) return;
+
+    urls.forEach((url) => URL.revokeObjectURL(url));
+    photos = [];
+    urls = [];
+    input.value = "";
+
+    form.querySelectorAll(".post-new-photo-preview").forEach((item) => item.remove());
+  });
 
   document.addEventListener("click", (event) => {
     const button = event.target.closest(".post-new-photo-remove");
