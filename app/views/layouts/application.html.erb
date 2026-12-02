@@ -30,6 +30,7 @@
   <body>
 
     <%= render "public/shared/header" %>
+    <%= yield :header_search %>
 
     <% if controller_path.start_with?("public/") && authenticated_user? && !content_for?(:hide_sidebar) %>
 
