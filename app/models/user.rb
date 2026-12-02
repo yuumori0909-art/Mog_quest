@@ -3,6 +3,7 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_one_attached :profile_image
   has_many :posts, dependent: :destroy
+  has_many :post_comments, dependent: :destroy
 
   #新規登録用バリデーション
   validates :email_address, presence: true, uniqueness: true
