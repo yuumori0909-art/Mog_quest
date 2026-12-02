@@ -45,6 +45,8 @@ class Public::PostsController < Public::ApplicationController
 
   def show
     @post = Post.find(params[:id])
+    @post_comments = @post.post_comments.order(created_at: :desc, id: :desc).page(params[:comment_page]).per(3)
+    @post_comment = PostComment.new
   end
 
   def edit

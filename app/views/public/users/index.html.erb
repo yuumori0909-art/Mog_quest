@@ -23,6 +23,7 @@
             <div class="pop-font ms-3">
               <div class="fw-bold fs-4">冒険者：<%= user.username %></div>
               <div class="fs-5">冒険レポート数：<%= user.posts.count %>件</div>
+              <div class="pop-font fs-5">総コメント数：<%= PostComment.where(post_id: user.posts.select(:id)).count %>件</div>
               <div class="fs-5">総いいね数：--件</div>
             </div>
 

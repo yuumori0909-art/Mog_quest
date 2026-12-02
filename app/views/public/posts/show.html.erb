@@ -161,9 +161,11 @@
                   <%= link_to "削除", post_path(@post), data: {turbo_method: :delete, turbo_confirm: "冒険レポートを削除しますか？"}, class: "btn btn-outline-danger" %>
                 <% end %>  
               </div>    
-
             </div>
           </div>  
+          
+          <%= render "public/posts/comments", post: @post, post_comments: @post_comments, post_comment: @post_comment %>
+
         </div>
       </div>  
     </div>

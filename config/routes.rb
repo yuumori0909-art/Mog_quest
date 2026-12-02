@@ -23,7 +23,9 @@ Rails.application.routes.draw do
 
     resources :users, only: [:index, :show], as: :public_users
 
-    resources :posts
+    resources :posts do
+      resources :post_comments, only: [:create, :destroy]
+    end  
 
     #冒険の地図用
     get "/map", to: "maps#show", as: :adventure_map

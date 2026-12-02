@@ -1,0 +1,41 @@
+<section class="card mb-3">
+  <div class="card-body">
+    <div class="pop-font fw-bold fs-5 mb-3">コメント</div>
+    <% unless Current.user.guest_user? %>
+      <%= form_with model: post_comment,url: post_post_comments_path(post), class:"mb-3" do |f| %>
+
+        <% if post_comment.errors.any? %>
+          <div style="color:red">
+            <ul class="mb-0">
+              <% post_comment.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <%= f.label :body, "コメント入力欄", class: "form-label" %>
+        <%= f.text_area :body, rows: 1, class: "form-control", maxlength: 100 %>
+        <%= f.submit "送信", class: "btn btn-warning mt-3" %>
+      <% end %>
+    <% end %>  
+
+    <ul class="list-group list-group-flush">
+      <% post_comments.each do |comment| %>
+        <li class="list-group-item">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+            <span class="pop-font fw-bold text-break">冒険者名：<%= comment.user.username %></span>
+            <% if comment.user_id == Current.user.id %>
+              <%= button_to "削除",post_post_comment_path(post,comment), method: :delete, class: "btn btn-danger", form: {data: { turbo_confirm: "コメントを削除しますか？" } } %>
+            <% end %> 
+          </div>
+
+          <div class="text-break mb-0"><%= comment.body %></div>
+        </li>
+      <% end %>
+    </ul>
+    <div class="d-flex justify-content-center mt-2">
+      <%= paginate post_comments, param_name: :comment_page, params: {controller: "/public/posts", action: "show", id: post.id, post_id: nil, post_comment: nil} %>
+    </div>  
+  </div>
+</section>  
