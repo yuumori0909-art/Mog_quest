@@ -12,6 +12,7 @@ Rails.application.routes.draw do
     post   "/users/sign_in",  to: "sessions#create",  as: :session
     delete "/users/sign_out", to: "sessions#destroy", as: :destroy_session
 
+    #ゲストログイン
     post "guest_sign_in", to: "guest_sessions#create", as: :guest_sign_in
 
     resource :my_page, path: "mypage", only: [:show, :edit, :update, :destroy], controller: "my_pages" do
@@ -26,6 +27,9 @@ Rails.application.routes.draw do
 
     #冒険の地図用
     get "/map", to: "maps#show", as: :adventure_map
+
+    #検索
+    get "search", to: "searches#search", as: :search
 
     resources :passwords, param: :token
   end

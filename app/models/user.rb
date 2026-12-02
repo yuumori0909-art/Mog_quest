@@ -27,6 +27,21 @@ class User < ApplicationRecord
     email_address == GUEST_USER_EMAIL
   end
 
+  #検索　定義
+  def self.looks(search, keyword)
+    if search == "perfect_match"
+      where(username: keyword )
+    elsif search == "forward_match"
+      where("username LIKE ?", "#{keyword}%")
+    elsif search == "backward_match"
+      where("username LIKE ?", "%#{keyword}")
+    elsif search == "partial_match"
+      where("username LIKE ?", "%#{keyword}%")
+    else
+      none
+    end
+  end
+
   private
 
   def reserve_guest_email

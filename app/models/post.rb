@@ -42,4 +42,38 @@ class Post < ApplicationRecord
 
     errors.add(:photos,"を1枚以上送付してください")
   end 
+
+  #検索　定義【店名】
+  def self.looks(search, keyword)
+    if search == "perfect_match"
+      where(name: keyword )
+    elsif search == "forward_match"
+      where("name LIKE ?", "#{keyword}%")
+    elsif search == "backward_match"
+      where("name LIKE ?", "%#{keyword}")
+    elsif search == "partial_match"
+      where("name LIKE ?", "%#{keyword}%")
+    else
+      none
+    end
+  end
+
+  #検索　定義【都道府県】
+  def self.looks_by_prefecture(search,keyword)
+    
+    posts = joins(:prefecture)
+
+    if search == "perfect_match"
+      posts.where(prefectures: {name: keyword})
+    elsif search == "forward_match"
+      posts.where("prefectures.name LIKE ?", "#{keyword}%")
+    elsif search == "backward_match"
+      posts.where("prefectures.name LIKE ?", "%#{keyword}")
+    elsif search == "partial_match"
+      posts.where("prefectures.name LIKE ?", "%#{keyword}%")
+    else
+      none
+    end
+  end
+
 end

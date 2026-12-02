@@ -1,0 +1,2 @@
+module Pubulic::SearchesHelper
+end
