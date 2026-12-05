@@ -29,7 +29,11 @@
 
   <body>
 
-    <%= render "public/shared/header" %>
+    <% if controller_path.start_with?("admin/") %>
+      <%= render "admin/shared/header" %>
+    <% else %>
+      <%= render "public/shared/header" %>
+    <% end %>  
     <%= yield :header_search %>
 
     <% if controller_path.start_with?("public/") && authenticated_user? && !content_for?(:hide_sidebar) %>
