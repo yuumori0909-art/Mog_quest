@@ -47,7 +47,11 @@
         </div>
       </div>
     <% else %>
-      <%= render "public/shared/header" %>
+      <% if controller_path.start_with?("admin/") %>
+        <%= render "admin/shared/header" %>
+      <% else %>
+        <%= render "public/shared/header" %>
+      <% end %>
       <%= yield :header_search %>
       <%= yield %>        
     <% end %>      

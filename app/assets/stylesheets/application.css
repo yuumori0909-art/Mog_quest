@@ -601,4 +601,45 @@ body {
 }
 
 
+/*管理者*/
 
+/*ヘッダー*/
+.site-header.admin-site-header {
+  background-color: #203D31;
+  border-bottom-color: #B99552 ;
+}
+
+/*TOPページ　リンクカード*/
+.admin-menu-card {
+  background-color: #FFF4DC;
+  border: 4px double #B99552;
+  border-radius: 12px;
+}
+
+/*TOPページ　リンクボタン*/
+.btn.btn-admin-menu {
+  color: white;
+  background-color: #203D31;
+  border: 1px solid #B99552;
+  border-radius: 8px;
+}
+.btn.btn-admin-menu:hover {
+  color: white;
+  background-color: #2D5343;
+  border-color: #B99552;
+}
+
+/*管理者ログイン　フレーム*/
+.admin-frame {
+  position: relative;
+  width: 100%; 
+  min-height: 500px; 
+  margin: 40px auto;
+  background-image: url("admin-frame.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.admin-form {
+  width: 100%;
+  padding: 160px 24px 40px;
+}
