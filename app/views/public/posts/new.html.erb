@@ -22,8 +22,8 @@
           <%=form_with model: @post do |f| %>
 
             <% if @post.errors.any? %>
-              <div class="alert alert-danger">
-              <ul>
+              <div class="alert alert-danger text-center">
+              <ul  class="list-unstyled">
                 <% @post.errors.full_messages.each do |message| %>
                   <li><%= message %></li>
                 <% end %>
@@ -93,7 +93,7 @@
               <div class="col-sm-3 text-center">
                 <label class="pop-font fw-bold col-form-label">味</label>
               </div>
-              <div class="col-sm-9">  
+              <div class="col-sm-9 text-center text-sm-start">  
                 <div id="taste_rating"
                   data-score="<%= @post.taste_rating %>"
                   data-star-on="<%= asset_path('star-on.png') %>"
@@ -106,7 +106,7 @@
               <div class="col-sm-3 text-center">
                 <label class="pop-font fw-bold col-form-label">価格</label>
               </div>
-              <div class="col-sm-9">  
+              <div class="col-sm-9 text-center text-sm-start">  
                 <div id="price_rating"
                   data-score="<%= @post.price_rating %>"
                   data-star-on="<%= asset_path('star-on.png') %>"
@@ -119,7 +119,7 @@
               <div class="col-sm-3 text-center">
                 <label class="pop-font fw-bold col-form-label">リピート</label>
               </div>
-              <div class="col-sm-9">  
+              <div class="col-sm-9 text-center text-sm-start">  
                 <div id="repeat_rating"
                   data-score="<%= @post.repeat_rating %>"
                   data-star-on="<%= asset_path('star-on.png') %>"
@@ -132,17 +132,21 @@
               <div class="col-sm-3 text-center">
                 <label class="pop-font fw-bold col-form-label">総合評価</label>
               </div>
-              <div class="col-sm-5">  
+              <div class="col-sm-9 text-center text-sm-start">  
                 <div id="overall_rating"
                   data-score="<%= @post.overall_rating %>"
                   data-star-on="<%= asset_path('star-on.png') %>"
                   data-star-off="<%= asset_path('star-off.png') %>">
                 </div>
               </div>
-              <div class="col-sm-3">
+            </div>  
+
+            <div class="row justify-content-center mt-4">
+              <div class="col-sm-4 text-center">
                 <%= f.submit "冒険を記録", class: "btn btn-signin" %>
-              </div>  
-            </div>
+              </div>
+            </div> 
+
           <% end %>
         </div>
       </div>    

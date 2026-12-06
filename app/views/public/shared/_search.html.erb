@@ -1,6 +1,6 @@
 <% if authenticated_user? %>
-  <div class="search_form d-flex justify-content-end mt-3 me-4">
-    <%= form_with url: search_path, method: :get do |f| %>
+  <div class="search_form d-flex justify-content-center justify-content-md-end mt-3 mx-3 me-md-4">
+    <%= form_with url: search_path, method: :get, class: "d-flex flex-wrap gap-2 justify-content-center justify-content-md-end" do |f| %>
       <%= f.search_field :keyword, placeholder: "キーワードを入力" %>
       <%= f.select :target, options_for_select([['冒険者', 'user'], ['店名', 'post'], ['都道府県', 'prefecture']]) %>
       <%= f.select :search, options_for_select([['完全一致', 'perfect_match'], ['前方一致', 'forward_match'], ['後方一致', 'backward_match'], ['部分一致', 'partial_match']]) %>

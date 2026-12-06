@@ -1,6 +1,6 @@
 <div class="container-fluid py-2 site-header">
   <div class="row w-100 mx-auto">
-    <div class="col-12 mx-auto px-4 d-flex align-items-center justify-content-between">
+    <div class="col-12 mx-auto px-2 px-lg-4 d-flex flex-column flex-lg-row flex-wrap align-items-center justify-content-between gap-2">
 
       <%= link_to root_path do %>
         <%= image_tag "sign_logo.png", height: 80, alt: "MogQuest" %>
@@ -15,7 +15,7 @@
       <% end %>
 
       <div class="d-flex flex-column">
-        <ul class="nav justify-content-end gap-5 me-5">
+        <ul class="nav justify-content-center justify-content-lg-end gap-2 gap-lg-5 me-lg-5">
           <% if controller_path.start_with?("public/") && authenticated_user? %> 
             <li class="nav-item">
               <%= link_to "HOME", root_path, class: "nav-link pop-font fw-bold text-white" %>
