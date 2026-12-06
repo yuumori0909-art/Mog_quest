@@ -32,7 +32,7 @@
                   <div class="fs-5">総いいね数：--件</div>
                 </div>
 
-                <%= link_to "プロフィールを見る", public_user_path(user), class: "btn btn-outline-primary ms-auto me-5" %>
+                <%= link_to "プロフィールを見る", public_user_path(user), class: "btn btn-outline-primary ms-auto me-md-5" %>
               </div>  
             <% end %>
           </div> 
@@ -83,11 +83,11 @@
                       </div>  
                     </div> 
 
-                    <div class="row ms-4">
-                      <div class="col-sm-4 d-flex align-items-center">
+                    <div class="row g-1">
+                      <div class="col-12 d-flex justify-content-center">
                         <label class="pop-font fw-bold col-form-label fs-5">総合評価</label>
                       </div>  
-                      <div class="col-sm-8 d-flex align-items-center">  
+                      <div class="col-12 d-flex justify-content-center">  
                         <div class="post-show-rating"
                           data-score="<%= post.overall_rating%>"
                           data-star-on="<%= asset_path('star-on.png') %>"
