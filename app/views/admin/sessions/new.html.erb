@@ -6,34 +6,34 @@
         <%= image_tag "sign_logo.png",class:"sign-logo" %>
       </div>  
 
-      <div class="signin-frame">
-        <div class="signin-form text-white">
+      <div class="admin-frame">
+        <div class="admin-form text-white">
           <%=form_with url: admin_session_path do |f| %>
 
             <% if flash[:alert].present? %>
-              <div style="color: red;" role="alert">
-                <ul>
+              <div class="text-center" style="color: red;" role="alert">
+                <ul class="list-unstyled">
                   <li><%= flash[:alert] %></li>
                 </ul>
               </div>
             <% end %>
 
             <div class="row mb-4 justify-content-center">
-              <label class="pop-font fw-bold col-12 col-md-3 col-form-label">メールアドレス</label>
-              <div class="col-12 col-md-4">
+              <label class="pop-font fw-bold col-10 col-md-3 col-form-label">メールアドレス</label>
+              <div class="col-10 col-md-4">
                 <%= f.email_field :email_address, class: "form-control",style: "border-color: black;", required: true %>
               </div>
             </div>
 
             <div class="row mb-4 justify-content-center">
-              <label class="pop-font fw-bold col-12 col-md-3 col-form-label">パスワード</label>
-              <div class="col-12 col-md-4">
+              <label class="pop-font fw-bold col-10 col-md-3 col-form-label">パスワード</label>
+              <div class="col-10 col-md-4">
                 <%= f.password_field :password, class: "form-control",style: "border-color: black;", required: true %>
               </div>
             </div>
 
             <div class="row mt-5 justify-content-center">
-              <div class="pop-font fw-bold col-12 col-md-4">
+              <div class="pop-font fw-bold col-10 col-md-4">
                 <%= f.submit "ログイン", class: "btn btn-signin w-100" %>
               </div>
             </div>
