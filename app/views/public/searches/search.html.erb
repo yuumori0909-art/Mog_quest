@@ -1,20 +1,19 @@
 <div class="container-fluid">
   <div class="row">
     <div class="col-12">
-      <div class="pop-font fw-bold text-center fs-4 mb-2">検索結果</div>
 
       <% if @keyword.present? %>
-        <p class="text-center mb-4">
+        <p class="pop-font fw-bold fs-4 text-center my-3">
           キーワード【<%= @keyword %>】
         </p>  
       <% end %>
 
       <% if @keyword.blank? %>
-        <p class="text-center">キーワードを入力して検索してください。</p>
+        <p class="pop-font fw-bold fs-4 text-center">キーワードを入力して検索してください。</p>
 
       <% elsif @target == "user" %>
         <% if @users.blank? %>
-          <p class="text-center">該当する冒険者が見つかりませんでした。</p>
+          <p class="pop-font fw-bold fs-4 text-center">該当する冒険者が見つかりませんでした。</p>
         <% else %>  
           <div class="user-index-list d-flex flex-column gap-3">
             <% @users.each do |user| %>
@@ -41,10 +40,10 @@
           <%= paginate @users %>
         </div>
 
-      <% elsif ["post", "prefecture"].include?(@target) %>
-        <p class="text-center">投稿の検索結果</p>
+      <% elsif ["post", "prefecture", "tag"].include?(@target) %>
+        <p class="pop-font fs-4 text-center">投稿の検索結果</p>
         <% if @posts.blank? %>
-          <p class="text-center">該当する投稿が見つかりませんでした。</p>
+          <p class="pop-font fw-bold fs-4 text-center">該当する投稿が見つかりませんでした。</p>
         <% else %>  
           <div class="row g-4 mt-1">
             <% @posts.each do |post| %>
@@ -82,6 +81,15 @@
                         </div>
                       </div>  
                     </div> 
+
+                    <% if post.tags.any? %>
+                      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-3">
+                        <div class="post-label">タグ</div>
+                        <% post.tags.each do |tag| %>
+                          <%= link_to tag.name, search_path(target: "tag", tag_id: tag.id), class:"post-tag text-decoration-none" %>
+                        <% end %>
+                      </div>
+                    <% end %>
 
                     <div class="row g-1">
                       <div class="col-12 d-flex justify-content-center">

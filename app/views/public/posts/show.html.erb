@@ -61,10 +61,9 @@
                   <div class="post-label mt-3">お取り寄せ可否</div>
                   <div class="pop-font fs-5"><%= @post.shipping_available? ? "可能" : "不可" %></div>
                   <div>
-
+                    <div class="post-label">タグ</div>
                     <% @post.tags.each do |tag| %>
-                      <div class="post-label">タグ</div>
-                      <span class="post-tag mt-3"><%= tag.name %></span>
+                      <%= link_to tag.name, search_path(target: "tag", tag_id: tag.id), class: "post-tag mt-3" %>
                     <% end %> 
                   </div>   
                 </div>

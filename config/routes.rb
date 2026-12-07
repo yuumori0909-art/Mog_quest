@@ -33,6 +33,9 @@ Rails.application.routes.draw do
     #検索
     get "search", to: "searches#search", as: :search
 
+    #タグ
+    resources :tags, only: [:index]
+
     resources :passwords, param: :token
   end
 
