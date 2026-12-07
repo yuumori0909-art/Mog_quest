@@ -1,6 +1,9 @@
 <% content_for :header_search do %>
-  <%= render "public/shared/search" %>
-<% end %>  
+  <div class="d-flex flex-column flex-xl-row flex-xl-wrap align-items-xl-center justify-content-xl-end gap-2">
+    <%= render "public/shared/search" %>
+    <%= render "public/shared/tag_search", keyword: nil %>
+  </div>
+<% end %> 
 
 <div class="container-fluid">
   <div class="row">

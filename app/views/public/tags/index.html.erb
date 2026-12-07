@@ -1,0 +1,21 @@
+<div class="container-fluid">
+  <div class="pop-font fw-bold fs-4 text-center mt-4">タグ一覧</div>
+  <%= render "public/shared/tag_search", keyword: @keyword %>
+
+  <div class="row g-4 mt-1">
+    <% @tags.each do |tag| %>
+      <div class="col-12 col-md-6 col-xl-4">
+        <div class="card post-index-card">
+          <div class="card-body text-center">
+            <%= link_to tag.name, search_path(target: "tag", tag_id: tag.id), class: "post-tag text-decoration-none" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>          
+          
+  <div class="d-flex justify-content-center mt-4">
+    <%= paginate @tags %>
+  </div>
+
+</div>  
