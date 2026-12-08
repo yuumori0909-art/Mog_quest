@@ -17,6 +17,7 @@
           <div class="col-12 col-md-5 text-center text-md-start">
             <div class="pop-font fw-bold fs-4">冒険者名：<%= @user.username %></div>
             <div class="pop-font fs-5 mt-2">冒険者レポート：<%=@user.posts.count %>件</div>
+            <div class="pop-font fs-5 mt-2">総いいね数：<%= Favorite.where(post_id: @user.posts.select(:id)).count %>件</div>
           </div>
 
           <% unless @user.guest_user? %>
@@ -34,7 +35,7 @@
         <div class="d-flex justify-content-center flex-wrap gap-5">
           <%= link_to "フォロー", root_path, class: "btn btn-outline-dark" %> 
           <%= link_to "フォロワー", root_path, class: "btn btn-outline-dark" %> 
-          <%= link_to "お気に入り", root_path, class: "btn btn-outline-dark" %> 
+          <%= link_to "お気に入り♥ 一覧", favorites_my_page_path, class: "pop-font fs-5 btn btn-favorites" %> 
         </div>
       </div>
       

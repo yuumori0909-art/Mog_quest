@@ -18,6 +18,7 @@ Rails.application.routes.draw do
     resource :my_page, path: "mypage", only: [:show, :edit, :update, :destroy], controller: "my_pages" do
       collection do
         get :unsubscribe
+        get :favorites
       end
     end
 
@@ -25,6 +26,7 @@ Rails.application.routes.draw do
 
     resources :posts do
       resources :post_comments, only: [:create, :destroy]
+      resource :favorite, only: [:create, :destroy]
     end  
 
     #冒険の地図用

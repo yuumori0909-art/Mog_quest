@@ -5,6 +5,7 @@ class Post < ApplicationRecord
   has_many :post_tags, dependent: :destroy
   has_many :tags, through: :post_tags
   has_many :post_comments, dependent: :destroy
+  has_many :favorites, dependent: :destroy
 
   #空チェック
   validates :name, presence: true, length: {maximum: 30}
@@ -28,6 +29,12 @@ class Post < ApplicationRecord
   #写真空チェック
   validate :photos_presence
 
+  #いいね
+  def favorited_by?(user)
+    favorites.exists?(user_id: user.id)
+  end
+
+  
   private
 
   #写真枚数を確認（10枚以内）
