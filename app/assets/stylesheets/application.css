@@ -198,6 +198,18 @@ body {
   width: 100%;
   padding: 160px 24px 40px;
 }
+/*マイページお気に入りボタン*/
+.btn-favorites{
+  color: #3B290F;
+  background-color: #E9B956;
+  border: 5px double #8A5A1C;
+  border-radius: 8px;
+}
+.btn.btn-favorites:hover {
+  color: #3B290F;
+  background-color: #D7A341;
+  border-color: #8A5A1C;
+}
 
 
 /*User詳細　プロフィール画像*/

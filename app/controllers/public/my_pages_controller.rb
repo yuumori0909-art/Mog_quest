@@ -27,6 +27,10 @@ class Public::MyPagesController < Public::ApplicationController
     @user = Current.user
   end
 
+  def favorites
+    @posts = Current.user.favorite_posts.order(created_at: :desc, id: :desc).page(params[:page]).per(3)
+  end  
+
   def destroy
     @user = Current.user
     @user.destroy
