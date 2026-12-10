@@ -199,16 +199,27 @@ body {
   padding: 160px 24px 40px;
 }
 /*マイページお気に入りボタン*/
-.btn-favorites{
+.btn-mypage-menu{
   color: #3B290F;
   background-color: #E9B956;
   border: 5px double #8A5A1C;
   border-radius: 8px;
 }
-.btn.btn-favorites:hover {
+.btn.btn-mypage-menu:hover {
   color: #3B290F;
   background-color: #D7A341;
   border-color: #8A5A1C;
+}
+/*マイページ編集ボタン*/
+.btn-mypage-edit{
+  padding: 10px 10px;
+  color: black;
+  background-color: #C6C3B9;
+  border-radius: 8px;
+}
+.btn.btn-mypage-edit:hover {
+  color: black;
+  background-color: #B5B1A6;
 }
 
 
@@ -249,14 +260,46 @@ body {
   font-size: 1.7rem;
 }
 /*User詳細　フォローするボタン*/
-.user-btn-follow{
-  padding: 5px 32px;
-  color: #102B49;
-  background-color: #2AA6C7;
-  border: 5px solid #102B49;
+.btn-user-follow{
+  padding: 10px 32px;
+  color: white;
+  background-color: #806746;
+  border: 5px solid #806746;
   border-radius: 10px;
   font-size: 22px;
   font-weight: 700;
+}
+.btn.btn-user-follow:hover {
+  color: white;
+  background-color: #695338;
+  border-color: #695338;
+}
+/*User詳細　フォロー解除ボタン*/
+.btn-user-unfollow{
+  padding: 10px 32px;
+  color: #806746;
+  background-color: #F5EEDF;
+  border: 5px solid #806746;
+  border-radius: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.btn.btn-user-unfollow:hover {
+  color: #695338;
+  background-color: #E9DFC9;
+  border-color: #695338;
+}
+/*userフォロー関係ボタン*/
+.btn-user-menu{
+  color: #593D32;
+  background-color: #CB9985;
+  border: 3px solid #A66E59;
+  border-radius: 8px;
+}
+.btn.btn-user-menu:hover {
+  color: #50352C;
+  background-color: #BA8571;
+  border-color: #925B48;
 }
 /*【共通　マイページ・User詳細】レスポンシブ対応*/
 .adventurer-profile .user-profile-image,

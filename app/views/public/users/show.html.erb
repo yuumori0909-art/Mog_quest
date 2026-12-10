@@ -18,20 +18,28 @@
             <div class="pop-font fw-bold fs-4 mb-2">冒険者名：<%= @user.username %> </div>
             <div class="pop-font fs-5">冒険レポート数：<%= @user.posts.count %>件</div>
             <div class="pop-font fs-5">総コメント数：<%= PostComment.where(post_id: @user.posts.select(:id)).count %>件</div>
-            <div class="fs-5">総いいね数：--件</div>
+            <div class="fs-5">総いいね数：<%= Favorite.where(post_id: @user.posts.select(:id)).count %>件</div>
           </div> 
           
           <div class="col-12 col-sm-4 text-center">
-            <%= link_to "フォローする", root_path, class: "user-btn-follow text-decoration-none" %> 
-          </div>  
-        </div>
+            <% unless Current.user == @user || Current.user.guest_user? || @user.guest_user? %>
+              <% if Current.user.following?(@user) %>
+                <%= button_to "フォロー解除", public_user_relationship_path(@user), method: :delete, class: "btn btn-user-unfollow" %>
+              <% else %>
+                <%= button_to "フォロー", public_user_relationship_path(@user), method: :post, class: "btn btn-user-follow" %>
+              <% end %>
+            <% end %>
+          </div>
+        </div>  
 
+        <% unless Current.user.guest_user? || @user.guest_user? %>
           <hr>
 
-        <div class="d-flex justify-content-center align-items-center flex-wrap gap-4 mt-3">
-          <%= link_to "フォロー", root_path, class: "btn btn-outline-dark" %> 
-          <%= link_to "フォロワー", root_path, class: "btn btn-outline-dark" %> 
-        </div>
+          <div class="d-flex justify-content-center align-items-center flex-wrap gap-4 mt-3">
+            <%= link_to "フォロー", followings_public_user_path(@user), class: "pop-font fw-bold fs-5 btn btn-user-menu" %> 
+            <%= link_to "フォロワー", followers_public_user_path(@user), class: "pop-font fw-bold fs-5 btn btn-user-menu" %> 
+          </div>
+        <% end %>  
       </div>  
         
       <div class="d-flex justify-content-center">

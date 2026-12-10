@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_08_100203) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_10_061427) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -115,6 +115,14 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_08_100203) do
     t.index ["name"], name: "index_regions_on_name", unique: true
   end
 
+  create_table "relationships", force: :cascade do |t|
+    t.bigint "follower_id", null: false
+    t.bigint "followed_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["follower_id", "followed_id"], name: "index_relationships_on_follower_id_and_followed_id", unique: true
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id"
     t.string "ip_address"
@@ -154,6 +162,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_08_100203) do
   add_foreign_key "posts", "prefectures"
   add_foreign_key "posts", "users"
   add_foreign_key "prefectures", "regions"
+  add_foreign_key "relationships", "users", column: "followed_id"
+  add_foreign_key "relationships", "users", column: "follower_id"
   add_foreign_key "sessions", "admins"
   add_foreign_key "sessions", "users"
 end

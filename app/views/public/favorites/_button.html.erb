@@ -1,15 +1,20 @@
 <div id="<%= dom_id(post, :favorite) %>">
-  <% if post.favorited_by?(Current.user) %>
 
+  <% if Current.user.guest_user? %>
+    <span class= "d-inline-flex align-items-center gap-1">
+      <span class="fs-4" aria-hidden="true">♡</span><%= post.favorites.count %>
+    </span>
+
+  <% elsif post.favorited_by?(Current.user)%>  
     <%= link_to post_favorite_path(post), class: "d-inline-flex align-items-center gap-1 text-decoration-none", data: { turbo_method: :delete, turbo_stream: true }, style: "color: red;" do %>
       <span class="fs-4" aria-hidden="true">♥</span><%= post.favorites.count %>
     <% end %>
   <% else %>
-
     <%= link_to post_favorite_path(post), class: "d-inline-flex align-items-center gap-1 text-decoration-none", data: { turbo_method: :post, turbo_stream: true } do %>
       <span class="fs-4" aria-hidden="true">♡</span><%= post.favorites.count %>
     <% end %>
   <% end %>
+
 </div>    
   
     
