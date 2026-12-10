@@ -19,10 +19,20 @@ Rails.application.routes.draw do
       collection do
         get :unsubscribe
         get :favorites
+        get :followings
+        get :followers
+        get :feed
       end
     end
 
-    resources :users, only: [:index, :show], as: :public_users
+    resources :users, only: [:index, :show], as: :public_users do
+      resource :relationship, only: [:create, :destroy]
+
+      member do
+        get :followings
+        get :followers
+      end      
+    end  
 
     resources :posts do
       resources :post_comments, only: [:create, :destroy]

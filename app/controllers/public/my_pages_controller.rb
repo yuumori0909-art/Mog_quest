@@ -39,6 +39,17 @@ class Public::MyPagesController < Public::ApplicationController
     redirect_to user_signup_path, notice: "退会しました。"
   end  
 
+  def followings
+    @followings = Current.user.followings
+  end
+  
+  def followers
+    @followers = Current.user.followers
+  end  
+
+  def feed
+    @posts = Post.where(user_id: Current.user.followings.select(:id)).order(created_at: :desc, id: :desc).page(params[:page]).per(3)
+  end  
 
 
   private
