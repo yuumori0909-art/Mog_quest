@@ -1,20 +1,35 @@
-<div class="site-sidebar w-100 p-3 d-flex flex-column justify-content-center">
+<div class="site-sidebar w-100 py-3 px-2 px-lg-3 d-flex flex-column justify-content-center justify-content-md-start">
   <nav class="sidebar-menu">
     <ul class="nav flex-row flex-md-column gap-2 gap-md-4 align-items-center justify-content-center">
       <li class="nav-item">
-        <%= link_to "グルメ投稿", new_post_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link" %>
+        <%= link_to new_post_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link d-inline-flex align-items-center gap-1 gap-lg-2 px-md-1 px-lg-3" do %>
+          <i class="fa-solid fa-pen-fancy"></i>
+          <span>グルメ投稿</span>
+        <% end %>
       </li>
       <li class="nav-item">
-        <%= link_to "冒険の地図", adventure_map_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link" %>
+        <%= link_to adventure_map_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link d-inline-flex align-items-center gap-1 gap-lg-2 px-md-1 px-lg-3" do %>
+          <i class="fa-solid fa-map-location-dot"></i>
+          <span>冒険の地図</span>
+        <% end %>
       </li>
       <li class="nav-item">
-        <%= link_to "冒険者図鑑", public_users_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link" %>
+        <%= link_to public_users_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link d-inline-flex align-items-center gap-1 gap-lg-2 px-md-1 px-lg-3" do %>
+          <i class="fa-regular fa-address-book"></i>
+          <span>冒険者図鑑</span>
+        <% end %>  
       </li>
       <li class="nav-item">
-        <%= link_to "タグ一覧", tags_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link" %>
+        <%= link_to tags_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link d-inline-flex align-items-center gap-1 gap-lg-2 px-md-1 px-lg-3" do %>
+          <i class="fa-solid fa-tag"></i>
+          <span>タグ一覧</span>
+        <% end %>
       </li>
       <li class="nav-item">
-        <%= link_to "マイページ", my_page_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link" %>
+        <%= link_to my_page_path, class: "nav-link pop-font fw-bold text-white text-start sidebar-link d-inline-flex align-items-center gap-1 gap-lg-2 px-md-1 px-lg-3" do %>
+          <i class="fa-regular fa-circle-user"></i>
+          <span>マイページ</span>
+        <% end %>  
       </li>
     </ul>
   </nav>
