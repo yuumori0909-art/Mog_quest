@@ -61,9 +61,11 @@ body {
   .sidebar-page > .sidebar-content {
     display: grid;
   }
-  /*サイドバー メニュー高さ*/
+}
+/*サイドバー メニュー高さ*/
+@media (min-width: 768px) {
   .sidebar-menu {
-    transform: translateY(-120px);
+    margin-top: 200px;
   }
 }
 /*サイドバー メニュー幅*/
@@ -653,6 +655,14 @@ body {
   .adventure-map-area-list{
     transform: translateY(-50px);
   }
+}
+
+/*Tagカードデザイン*/
+.tag-index-card{
+  background-color: #D9B9AD;
+  border: 5px double #A77C70;
+  border-radius: 8px;
+  box-shadow: 0 5px 0 #8D685E;
 }
 
 
