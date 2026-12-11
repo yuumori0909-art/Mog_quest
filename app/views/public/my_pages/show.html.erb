@@ -34,8 +34,8 @@
           <hr>
 
           <div class="d-flex justify-content-center flex-wrap gap-5">
-            <%= link_to "フォロー", followings_my_page_path, class: "pop-font fw-bold fs-5 btn btn-mypage-menu" %> 
-            <%= link_to "フォロワー", followers_my_page_path, class: "pop-font fw-bold fs-5 btn btn-mypage-menu" %> 
+            <%= link_to "フォロー #{@user.followings.count}人", followings_my_page_path, class: "pop-font fw-bold fs-5 btn btn-mypage-menu" %> 
+            <%= link_to "フォロワー #{@user.followers.count}人", followers_my_page_path, class: "pop-font fw-bold fs-5 btn btn-mypage-menu" %> 
             <%= link_to "♥ お気に入り 一覧", favorites_my_page_path, class: "pop-font fw-bold fs-5 btn btn-mypage-menu" %> 
             <%= link_to "仲間の冒険記録", feed_my_page_path, class: "pop-font fw-bold fs-5 btn btn-mypage-menu" %>
           </div>

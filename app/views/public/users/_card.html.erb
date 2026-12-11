@@ -13,5 +13,6 @@
     <div class="fs-5">総いいね数：<%= Favorite.where(post_id: user.posts.select(:id)).count %>件</div>
   </div>
 
-  <%= link_to "プロフィールを見る", public_user_path(user), class: "btn btn-outline-primary ms-auto me-md-5" %>
+  <% profile_path = user == Current.user ? my_page_path : public_user_path(user) %>
+  <%= link_to "プロフィールを見る", profile_path, class: "btn btn-outline-primary ms-auto me-md-5" %>
 </div>  
