@@ -1,0 +1,87 @@
+<% posts.each do |post| %>
+  <div class="col-12 col-md-6 col-xl-4">
+  
+    <div class="card post-index-card h-100">
+      <div class="post-photo-slideshow">
+        <div class="post-index-photo-button d-flex align-items-center mt-4">
+          <%=button_tag "‹", type: "button", class: "post-photo-previous", hidden: true %>
+
+            <div class="post-index-photo-frame">
+              <% if post.photos.attached? %>
+                <% post.photos.each_with_index do |photo,index| %>
+                    <%= image_tag photo, class: "card-img-top post-photo post-index-photo", hidden: index.positive? %>
+                <% end %>  
+              <% end %>
+            </div>  
+
+          <%= button_tag "›", type: "button", class: "post-photo-next", hidden: true %>
+        </div>  
+        <div class="post-photo-counter pop-font fw-bold d-flex justify-content-center mt-2 fs-5"></div>
+      </div>
+
+      <div class="card-body d-flex flex-column">
+        
+        <div class="row mb-4 text-center">
+          <div class="col-sm-6">
+            <div class="post-label">都道府県</div>
+            <div class="pop-font fs-5"><%= post.prefecture.name %></div>
+          </div>
+          <div class="col-sm-6">
+            <div class="post-label">店名</div>
+            <div class="pop-font fs-5 post-index-name" title="<%= post.name %>">
+              <%= post.name %>
+            </div>
+          </div>  
+        </div> 
+        
+        <% if local_assigns[:show_tags] && post.tags.any? %>
+          <div class="d-flex flex-wrap align-items-center justify-content-center gap-2 mb-3">
+            <div class="post-label">タグ</div>
+            <% post.tags.each do |tag| %>
+              <%= link_to tag.name, search_path(target: "tag", tag_id: tag.id), class: "post-tag text-decoration-none" %>
+            <% end %>
+          </div>
+        <% end %>
+
+        <div class="row g-1">
+          <div class="col-12 d-flex justify-content-center">
+            <label class="pop-font fw-bold col-form-label fs-5">総合評価</label>
+          </div>  
+          <div class="col-12 d-flex justify-content-center">  
+            <div class="post-show-rating"
+              data-score="<%= post.overall_rating%>"
+              data-star-on="<%= asset_path('star-on.png') %>"
+              data-star-off="<%= asset_path('star-off.png') %>">
+            </div> 
+          </div>
+        </div>  
+        
+        <div class="row mb-2">
+          <%= link_to(post.user == Current.user ? my_page_path : public_user_path(post.user) , class: "col-sm-10 d-flex align-items-center gap-2 post-show-author mx-auto text-decoration-none text-dark") do %>
+            <% if post.user.profile_image.attached? %>
+              <%= image_tag post.user.profile_image, class: "rounded-circle post-index-user-profile-image" %>
+            <% else %>
+              <%= image_tag "default_profile.png", class: "rounded-circle post-index-user-profile-image" %>  
+            <% end %>
+            <div class="pop-font fs-5 post-index-username" title="<%= post.user.username %>">
+              <%= post.user.username %>
+            </div>
+          <% end %>
+        </div>
+
+        <% if local_assigns[:my_page] %>
+          <div class="d-flex justify-content-center flex-wrap gap-4 mt-auto pt-3" >
+            <%= link_to "投稿詳細", post_path(post, from: "my_page"), class: "btn btn-outline-primary" %>
+            <%= link_to "編集", edit_post_path(post), class:"btn btn-outline-warning" %>
+            <%= link_to "削除", post_path(post), data: { turbo_method: :delete, turbo_confirm: "冒険レポートを削除しますか？" }, class:"btn btn-outline-danger" %>
+          </div>
+        <% else %>    
+          <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 mt-auto pt-3">
+            <%= render "public/favorites/button", post: post %>
+            <%= link_to "詳細投稿を見る", post_path(post), class: "btn btn-outline-primary" %> 
+          </div> 
+        <% end %>   
+      </div>
+    </div>    
+  </div> 
+<% end %>

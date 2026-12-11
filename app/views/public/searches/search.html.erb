@@ -12,124 +12,36 @@
         <p class="pop-font fw-bold fs-4 text-center">キーワードを入力して検索してください。</p>
 
       <% elsif @target == "user" %>
+
         <% if @users.blank? %>
           <p class="pop-font fw-bold fs-4 text-center">該当する冒険者が見つかりませんでした。</p>
         <% else %>  
           <div class="user-index-list d-flex flex-column gap-3">
             <% @users.each do |user| %>
-              <div class="user-index-card p-3 d-flex align-items-center gap-3 flex-wrap">
-
-                <% if user.profile_image.attached? %>
-                  <%= image_tag user.profile_image, class: "rounded-circle user-index-profile-image" %>
-                <% else %>
-                  <%= image_tag "default_profile.png", class: "rounded-circle user-index-profile-image" %>  
-                <% end %>
-
-                <div class="pop-font ms-3">
-                  <div class="fw-bold fs-4">冒険者：<%= user.username %></div>
-                  <div class="fs-5">冒険レポート数：<%= user.posts.count %>件</div>
-                  <div class="fs-5">総いいね数：--件</div>
-                </div>
-
-                <%= link_to "プロフィールを見る", public_user_path(user), class: "btn btn-outline-primary ms-auto me-md-5" %>
-              </div>  
+              <%= render "public/users/card", user: user %>
             <% end %>
           </div> 
         <% end %>
+
         <div class="d-flex justify-content-center mt-4" >
           <%= paginate @users %>
         </div>
 
       <% elsif ["post", "prefecture", "tag"].include?(@target) %>
         <p class="pop-font fs-4 text-center">投稿の検索結果</p>
+
         <% if @posts.blank? %>
           <p class="pop-font fw-bold fs-4 text-center">該当する投稿が見つかりませんでした。</p>
         <% else %>  
           <div class="row g-4 mt-1">
-            <% @posts.each do |post| %>
-              <div class="col-12 col-md-6 col-xl-4">
-              
-                <div class="card post-index-card">
-                  <div class="post-photo-slideshow">
-                    <div class="post-index-photo-button d-flex align-items-center mt-4">
-                      <%=button_tag "‹", type: "button", class: "post-photo-previous", hidden: true %>
+            <%= render "public/posts/cards", posts: @posts, show_tags: true %>
+          </div>  
 
-                        <div class="post-index-photo-frame">
-                          <% if post.photos.attached? %>
-                            <% post.photos.each_with_index do |photo,index| %>
-                                <%= image_tag photo, class: "card-img-top post-photo post-index-photo", hidden: index.positive? %>
-                            <% end %>  
-                          <% end %>
-                        </div>  
-
-                      <%= button_tag "›", type: "button", class: "post-photo-next", hidden: true %>
-                    </div>  
-                    <div class="post-photo-counter pop-font fw-bold d-flex justify-content-center mt-2 fs-5"></div>
-                  </div>
-
-                  <div class="card-body">
-                    
-                    <div class="row mb-4 text-center">
-                      <div class="col-sm-6">
-                        <div class="post-label">都道府県</div>
-                        <div class="pop-font fs-5"><%= post.prefecture.name %></div>
-                      </div>
-                      <div class="col-sm-6">
-                        <div class="post-label">店名</div>
-                        <div class="pop-font fs-5 post-index-name" title="<%= post.name %>">
-                          <%= post.name %>
-                        </div>
-                      </div>  
-                    </div> 
-
-                    <% if post.tags.any? %>
-                      <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mb-3">
-                        <div class="post-label">タグ</div>
-                        <% post.tags.each do |tag| %>
-                          <%= link_to tag.name, search_path(target: "tag", tag_id: tag.id), class:"post-tag text-decoration-none" %>
-                        <% end %>
-                      </div>
-                    <% end %>
-
-                    <div class="row g-1">
-                      <div class="col-12 d-flex justify-content-center">
-                        <label class="pop-font fw-bold col-form-label fs-5">総合評価</label>
-                      </div>  
-                      <div class="col-12 d-flex justify-content-center">  
-                        <div class="post-show-rating"
-                          data-score="<%= post.overall_rating%>"
-                          data-star-on="<%= asset_path('star-on.png') %>"
-                          data-star-off="<%= asset_path('star-off.png') %>">
-                        </div> 
-                      </div>
-                    </div>  
-                    
-                    <div class="row mb-2">
-                      <%= link_to(post.user == Current.user ? my_page_path : public_user_path(post.user) , class: "col-sm-10 d-flex align-items-center gap-2 post-show-author mx-auto text-decoration-none text-dark") do %>
-                        <% if post.user.profile_image.attached? %>
-                          <%= image_tag post.user.profile_image, class: "rounded-circle post-index-user-profile-image" %>
-                        <% else %>
-                          <%= image_tag "default_profile.png", class: "rounded-circle post-index-user-profile-image" %>  
-                        <% end %>
-                        <div class="pop-font fs-5 post-index-username" title="<%= post.user.username %>">
-                          <%= post.user.username %>
-                        </div>
-                      <% end %>
-                    </div>
-                    <div class="d-flex justify-content-center mt-3">
-                      <%= link_to "詳細投稿を見る", post_path(post), class: "btn btn-outline-primary" %> 
-                    </div>  
-                  </div>
-                </div>    
-              </div> 
-            <% end %>
-          </div> 
+          <div class="d-flex justify-content-center mt-4">
+            <%= paginate @posts %>
+          </div>
         <% end %>  
-
-        <div class="d-flex justify-content-center mt-4">
-          <%= paginate @posts %>
-        </div>
-      <% end %>
+      <% end %>  
     </div>
   </div>
 </div>

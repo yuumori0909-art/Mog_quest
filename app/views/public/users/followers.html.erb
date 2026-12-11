@@ -5,23 +5,7 @@
 
   <div class="user-index-list d-flex flex-column gap-3">
     <% @followers.each do |user| %>
-      <div class="user-index-card p-3 d-flex align-items-center gap-3 flex-wrap">
-
-        <% if user.profile_image.attached? %>
-          <%= image_tag user.profile_image, class: "rounded-circle user-index-profile-image" %>
-        <% else %>
-          <%= image_tag "default_profile.png", class: "rounded-circle user-index-profile-image" %>  
-        <% end %>
-
-        <div class="pop-font ms-3">
-          <div class="fw-bold fs-4">冒険者：<%= user.username %></div>
-          <div class="fs-5">冒険レポート数：<%= user.posts.count %>件</div>
-          <div class="fs-5">総コメント数：<%= PostComment.where(post_id: user.posts.select(:id)).count %>件</div>
-          <div class="fs-5">総いいね数：<%= Favorite.where(post_id: user.posts.select(:id)).count %>件</div>
-        </div>
-
-        <%= link_to "プロフィールを見る", public_user_path(user), class: "btn btn-outline-primary ms-auto me-5" %>
-      </div>  
+      <%= render "public/users/card", user: user %>
     <% end %>
 
     <div class="d-flex justify-content-center mt-3">
