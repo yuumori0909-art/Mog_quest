@@ -24,7 +24,14 @@
       <% post_comments.each do |comment| %>
         <li class="list-group-item">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-            <span class="pop-font fw-bold text-break">冒険者名：<%= comment.user.username %></span>
+            <div class="d-flex align-items-center gap-2">
+              <% if comment.user.profile_image.attached? %>
+                <%= image_tag comment.user.profile_image, class: "rounded-circle post-index-user-profile-image flex-shrink-0", alt: "" %>
+              <% else %>
+                <%= image_tag "default_profile.png", class: "rounded-circle post-index-user-profile-image flex-shrink-0", alt: "" %>
+              <% end %>  
+              <span class="pop-font fw-bold text-break">冒険者名：<%= comment.user.username %></span>
+            </div>  
             <% if comment.user_id == Current.user.id %>
               <%= button_to "削除",post_post_comment_path(post,comment), method: :delete, class: "btn btn-danger", form: {data: { turbo_confirm: "コメントを削除しますか？" } } %>
             <% end %> 

@@ -10,6 +10,14 @@
         <div class="signin-form text-white">
           <%=form_with url: session_path do |f| %>
 
+            <% if flash[:alert].present? %>
+              <div class="text-center" style="color: red;" role="alert">
+                <ul class="list-unstyled">
+                  <li><%= flash[:alert] %></li>
+                </ul>
+              </div>
+            <% end %>
+
             <div class="row mb-4 justify-content-center">
               <label class="pop-font fw-bold col-10 col-md-3 col-form-label">メールアドレス</label>
               <div class="col-10 col-md-4">

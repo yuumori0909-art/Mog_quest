@@ -181,8 +181,6 @@ body {
 /*マイページ　プロフィール画像*/
 .mypage-profile-image{
   width: 180px;
-  height: 180px;
-  object-fit: contain;
   background-color: #faf6ef;
   border: 5px double black;
 }
@@ -228,8 +226,6 @@ body {
 /*User詳細　プロフィール画像*/
 .user-profile-image{
   width: 180px;
-  height: 180px;
-  object-fit: contain;
   background-color: #faf6ef;
   border: 5px double black;
 }
@@ -304,12 +300,6 @@ body {
   border-color: #925B48;
 }
 /*【共通　マイページ・User詳細】レスポンシブ対応*/
-.adventurer-profile .user-profile-image,
-.mypage-profile .mypage-profile-image {
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 1/1;
-}
 @media (max-width: 1199px){
   .user-profile.adventurer-profile,
   .mypage-profile{
@@ -663,6 +653,29 @@ body {
   border: 5px double #A77C70;
   border-radius: 8px;
   box-shadow: 0 5px 0 #8D685E;
+}
+
+/*【共通】プロフィール画像調整*/
+.mypage-profile-image,
+.user-profile-image,
+.user-index-profile-image,
+.post-index-user-profile-image,
+.post-show-user-profile-image {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  padding: 5px;
+}
+.profile-image-frame {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+.profile-image-frame > img {
+  width: 80%;
+  aspect-ratio: 1/1;
+  object-fit: contain;
 }
 
 
