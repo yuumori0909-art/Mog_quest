@@ -7,11 +7,13 @@
 
         <div class="row align-items-center g-3">
           <div class="col-12 col-md-3 text-center">
-            <% if @user.profile_image.attached? %>
-              <%= image_tag @user.profile_image, class: "rounded-circle mypage-profile-image" %>
-            <% else %>
-              <%= image_tag "default_profile.png", class: "rounded-circle mypage-profile-image" %>  
-            <% end %>
+            <span class="rounded-circle mypage-profile-image profile-image-frame">
+              <% if @user.profile_image.attached? %>
+                <%= image_tag @user.profile_image, alt: "" %>
+              <% else %>
+                <%= image_tag "default_profile.png", alt: "" %>  
+              <% end %>
+            </span>  
           </div>
 
           <div class="col-12 col-md-5 text-center text-md-start">

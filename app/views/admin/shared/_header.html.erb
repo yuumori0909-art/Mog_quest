@@ -11,10 +11,16 @@
         <ul class="nav justify-content-end gap-2 gap-md-5 me-md-5">
           <% if controller_path.start_with?("admin/") && authenticated_admin? %> 
             <li class="nav-item">
-              <%= link_to "HOME", admin_top_path, class: "nav-link pop-font fw-bold text-white" %>
+              <%= link_to admin_top_path, class: "nav-link pop-font fw-bold text-white d-inline-flex align-items-center gap-2" do %>
+                <i class="fa-solid fa-house"></i>
+                <span>HOME</span>
+              <% end %>
             </li>
             <li class="nav-item">
-              <%= button_to "ログアウト", admin_session_path, method: :delete, class: "nav-link pop-font fw-bold text-white" %>
+              <%= button_to admin_session_path, method: :delete, class: "nav-link pop-font fw-bold text-white d-inline-flex align-items-center gap-2" do %>
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>ログアウト</span>
+              <% end %>
             </li>
           <% end %>
         </ul>
